@@ -109,15 +109,16 @@ def preprocess_image(image: np.ndarray) -> np.ndarray:
 
 
 def recognize_text(
-    processed_image: np.ndarray, page_segmentation_mode: int
+    processed_image: np.ndarray, page_segmentation_mode: int, *, timeout: float = 0
 ) -> tuple[str, dict[str, list[str]], list[float]]:
     config = f"--oem 3 --psm {page_segmentation_mode} -c preserve_interword_spaces=1"
-    text = pytesseract.image_to_string(processed_image, lang="eng", config=config).strip()
+    text = pytesseract.image_to_string(processed_image, lang="eng", config=config, timeout=timeout).strip()
     data = pytesseract.image_to_data(
         processed_image,
         lang="eng",
         config=config,
         output_type=Output.DICT,
+        timeout=timeout,
     )
 
     valid_confidences = []

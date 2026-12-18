@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="105" viewBox="0 0 180 126" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="paper" x1="67" y1="14" x2="115" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset=".57" stop-color="#fcfdff"/>
+      <stop offset="1" stop-color="#ebefff"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="54" y1="16" x2="123" y2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dbe7fc"/>
+      <stop offset="1" stop-color="#a9bfea"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="108" y1="26" x2="116" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bbcdf9"/>
+      <stop offset="1" stop-color="#e6eeff"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="48" x2="0" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63cfff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#45caff" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="27" y1="0" x2="153" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3f60ff"/>
+      <stop offset=".5" stop-color="#009bff"/>
+      <stop offset="1" stop-color="#3f60ff"/>
+    </linearGradient>
+    <filter id="lift" x="-35%" y="-25%" width="175%" height="165%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#3f59ac" flood-opacity=".18"/>
+      <feDropShadow dx=".5" dy="1" stdDeviation=".7" flood-color="#3955a9" flood-opacity=".08"/>
+    </filter>
+    <filter id="glow" x="-20%" y="-600%" width="140%" height="1300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+  <path d="M23 39c.9 4.1 2.2 5.5 6 6.5-3.8.9-5.1 2.3-6 6.5-.9-4.2-2.2-5.6-6-6.5 3.8-1 5.1-2.4 6-6.5Z" fill="#91adff"/>
+  <path d="M155 80c.8 3 1.8 4 4.6 4.7-2.8.7-3.8 1.7-4.6 4.7-.7-3-1.7-4-4.5-4.7 2.8-.7 3.8-1.7 4.5-4.7Z" fill="#a5bbff"/>
+  <g transform="rotate(-8 90 61)">
+    <path d="M62 12h45l17 17v74a7 7 0 0 1-7 7H62a7 7 0 0 1-7-7V19a7 7 0 0 1 7-7Z" fill="url(#paper)" stroke="url(#edge)" stroke-width="1.35" filter="url(#lift)"/>
+    <path d="M107 12v12a5 5 0 0 0 5 5h12" fill="url(#fold)" stroke="#b8cdf3" stroke-linejoin="round" stroke-width="1.2"/>
+    <path d="M66 32h24v7h-2.7l-1.2-3.8h-5.2v17.2l3.4.8V56H71.7v-2.8l3.4-.8V35.2h-5.2L68.7 39H66Z" fill="#203f85"/>
+    <g stroke-linecap="round" stroke-width="3.4">
+      <path d="M97 39h15M97 47h15M97 55h10" stroke="#a9bdea"/>
+      <path d="M68 74h43M68 83h43M68 92h28" stroke="#b7c9eb"/>
+    </g>
+  </g>
+  <path d="M38 39V29a4 4 0 0 1 4-4h10m76 0h10a4 4 0 0 1 4 4v10m0 46v10a4 4 0 0 1-4 4h-10m-76 0H42a4 4 0 0 1-4-4V85" stroke="#315fff" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M40 48h100l8 18H32Z" fill="url(#beam)"/>
+  <rect x="30" y="64" width="120" height="3" rx="1.5" fill="#22baff" filter="url(#glow)"/>
+  <rect x="27" y="64.3" width="126" height="2.3" rx="1.15" fill="url(#ray)"/>
+  <path d="M44 64.2h92" stroke="#bff4ff" stroke-linecap="round" stroke-width=".8"/>
+</svg>

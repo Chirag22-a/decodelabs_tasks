@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image to Text · DecodeLabs OCR</title>
+<meta name="description" content="Extract printed English text from photos and scans. Review confidence scores and copy or download the result.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23294ff4'/%3E%3Cpath stroke='white' stroke-width='2' fill='none' d='M6 12V6h6m8 0h6v6M6 20v6h6m8 0h6v-6M11 12h10m-5 0v9'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--blue:#284fe8;--ink:#172348;--sub:#55647e;--line:#dfe5f1;--quiet:#f6f8fc}
+body{margin:0;color:var(--ink);background:linear-gradient(180deg,#f3f7ff 0,#f9faff 60%,#f8faff 100%);min-height:100vh;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,main,footer{width:min(1096px,92%);margin:auto}
+nav,.bar,.brand,.row,footer,button,a,.logo{display:flex;align-items:center}
+nav,.bar,footer{justify-content:space-between}
+nav{height:72px}.brand{font-size:20px;font-weight:720;gap:10px;letter-spacing:-.8px}.logo{padding:7px;color:white;background:var(--blue);border-radius:10px}
+.brand span:last-child{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:1.2px;border-left:1px solid var(--line);padding-left:12px;margin-left:3px}
+svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo svg.icon{width:23px;height:23px}
+a,button{font:inherit;font-weight:600;gap:8px;justify-content:center;cursor:pointer;color:var(--blue);border:0;background:transparent;padding:0;text-decoration:none}
+a:hover,button:hover{color:#1637b4}nav a{color:#354461;font-size:14px}
+button:disabled{opacity:.46;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #94b6ff;outline-offset:3px}
+.intro{text-align:center;padding:clamp(30px,6vh,65px) 0 32px}
+h1,h2,p{margin:0}h1{font-size:clamp(37px,5vw,54px);line-height:1.12;letter-spacing:-2.4px;font-weight:720}
+.intro p{color:var(--sub);margin:12px auto 0;font-size:17px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+section{min-width:0;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 16px #314d8c06,0 1px 3px #314d8c05;display:flex;flex-direction:column;padding:22px 24px 24px}
+.bar{min-height:32px;gap:10px;margin-bottom:18px}
+h2{display:flex;align-items:center;gap:9px;font-size:18px;line-height:1.2;letter-spacing:-.45px;font-weight:650}
+h2 svg.icon{color:var(--blue);width:21px;height:21px}
+.bar button,.tools button,.tools a,.hint,select,label,footer,.meta{font-size:14px}
+.zone{display:flex;position:relative;border-radius:12px;background:#f6f9ff;border:1.5px dashed #b1c4f9;align-items:center;justify-content:center;min-height:280px;flex:1;transition:background .15s,border-color .15s}
+.zone.over{background:#e8efff;border-color:#284fe8}.drop{text-align:center;cursor:pointer;width:100%;padding:24px 10px;display:grid;justify-items:center;gap:5px}
+.drop strong{font-size:17px;letter-spacing:-.32px}.drop p,.meta,.hint,footer{color:var(--sub)}.drop p{font-size:13px}
+.primary,.secondary{font-size:14px;padding:10px 17px;border-radius:9px;min-height:41px;transition:background .15s}
+.primary{background:var(--blue);color:white;box-shadow:0 2px 4px #284fe820}.primary:hover:not(:disabled){background:#153fcf;color:white}
+.primary:disabled{color:white}.drop .primary{margin-top:11px}.secondary{border:1px solid #d7deeb;background:white;color:#303f5b}.secondary:hover:not(:disabled){background:#f3f6ff}
+.options,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;min-height:43px}
+.options label{display:flex;align-items:center;gap:9px;color:var(--sub)}
+select{background:white;padding:9px 5px 9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);max-width:156px}
+.result{display:flex;flex-direction:column;flex:1;min-height:280px;position:relative}
+.empty{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:8px;text-align:center;background:var(--quiet);border:1px solid #edf0f6;border-radius:12px;padding:20px}
+.empty svg.icon{width:44px;height:44px;color:#92a5c5;stroke-width:1.4;margin-bottom:7px}
+.empty p{color:var(--sub);font-size:14px;max-width:265px}
+.empty strong{font-size:16px;font-weight:600;letter-spacing:-.15px}
+textarea{position:absolute;inset:0;display:block;resize:none;width:100%;height:100%;border:1px solid var(--line);border-radius:12px;background:#fbfcff;font:15px/1.65 "Segoe UI",Arial,sans-serif;color:#22304a;padding:16px}
+.meta{font-variant-numeric:tabular-nums;white-space:nowrap}.good{color:#087452}.low{color:#985003}
+.preview{min-width:0;width:100%;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#photo{display:block;object-fit:contain;max-height:245px;width:100%;border-radius:6px}
+.prebar{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+#name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prebar button{flex:none}
+#view{font-size:13px;padding:6px}
+.tools{justify-content:flex-end}.tools button{flex:1}.row{gap:12px}
+.error{color:#ab2a3d;font-size:14px;margin-top:12px}.hint{font-size:13px;margin-top:9px}
+footer{padding:20px 2px 28px;gap:12px;font-size:13px}footer .row{gap:6px}footer svg.icon{width:15px;height:15px}
+.spin{width:27px;height:27px;margin-bottom:14px;border:3px solid #d7e0ff;border-top-color:var(--blue);border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:960px){.options label{font-size:0;gap:0}.options select{font-size:14px}section{padding:18px}.workspace{gap:15px}.options .primary{padding:10px 13px}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}nav{height:62px}main,nav,footer{width:min(540px,92%)}.intro{padding:30px 0 23px}.intro p{font-size:15px;max-width:370px}.zone,.result{min-height:246px}.drop{padding:14px 6px}.bar{margin-bottom:13px}.bar button{font-size:13px}footer{flex-direction:column;align-items:start;gap:6px}.brand{font-size:18px}h2{font-size:17px}.options,.tools{margin-top:14px}.result{min-height:260px}#output{scroll-margin-top:14px}.options .primary{flex:1}}
+@media(max-width:385px){section{padding:13px}.options{gap:7px}.options .primary{padding-inline:8px}.options select{max-width:126px}.bar button svg.icon,.brand span:last-child{display:none}.meta{font-size:12px}.tools .secondary{padding:9px 4px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 9V8h8v1m-4-1v8m-2 0h4"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 5-6 4 4"/></symbol>
+<symbol id="lines" viewBox="0 0 24 24"><path d="M4 5h16M4 10h12M4 15h16M4 20h9"/></symbol>
+<symbol id="document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+<header><nav>
+<div class="brand"><span class="logo"><svg class="icon"><use href="#scan"/></svg></span>DecodeLabs<span>OCR</span></div>
+<a href="https://github.com/Chirag22-a/decodelabs_tasks/tree/vercel/project-4-ocr/project-4-image-text-recognition" target="_blank" rel="noopener noreferrer">View source <svg class="icon" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+</nav></header>
+<main>
+<div class="intro"><h1>Image to text</h1><p>Turn printed English text in a photo or scan into editable text.</p></div>
+<div class="workspace">
+<section aria-labelledby="src">
+<div class="bar"><h2 id="src"><svg class="icon"><use href="#image"/></svg>Source image</h2><button id="sample">Try sample image</button></div>
+<div class="zone" id="zone">
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<div class="drop" id="drop">
+{% include "source-art.svg" %}
+<strong>Drop your image here</strong><p>JPG, PNG or WebP · Up to 4 MB</p>
+<button class="primary" id="browse"><svg class="icon" style="transform:rotate(180deg)"><use href="#save"/></svg>Choose image</button>
+</div>
+<div class="preview" id="preview" hidden>
+<div class="prebar"><span id="name"></span><button id="clear">Remove</button></div>
+<img id="photo" alt="Selected image preview">
+<div class="prebar" id="views" hidden><select id="view" aria-label="Image view"><option value="original">Original</option><option value="annotated">Line confidence</option><option value="processed">Preprocessed</option></select><a id="saveImg" download="scan.png">Save image</a></div>
+</div></div>
+<div class="options"><label>Layout<select id="mode" aria-label="Text layout"><option value="6">Text block</option><option value="3">Automatic</option><option value="7">Single line</option><option value="11">Sparse text</option></select></label><button id="go" class="primary" disabled><svg class="icon"><use href="#scan"/></svg>Extract text</button></div>
+<p class="error" role="alert" id="err" hidden></p>
+</section>
+<section id="output" aria-labelledby="out">
+<div class="bar"><h2 id="out"><svg class="icon"><use href="#lines"/></svg>Extracted text</h2><span id="score" class="meta" aria-live="polite"></span></div>
+<div class="result">
+<div id="empty" class="empty" role="status"><svg id="paperIcon" class="icon"><use href="#document"/></svg><div class="spin" id="spinner" hidden></div><strong id="title">Your text will appear here</strong><p id="note">Choose an image or try the sample to get started.</p></div>
+<textarea id="text" aria-label="Recognized text, editable" spellcheck="false" hidden></textarea>
+</div>
+<p class="hint" id="stats" hidden></p>
+<div class="tools"><button class="secondary" id="copyText" disabled><svg class="icon"><use href="#copy"/></svg><span id="copyLabel">Copy text</span></button>
+<button class="secondary" id="saveText" disabled><svg class="icon"><use href="#save"/></svg>Download .txt</button></div>
+</section>
+</div>
+</main>
+<footer><span class="row"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>Images are processed on the server and discarded after extraction.</span><span>DecodeLabs AI Internship · Project 04</span></footer>
+<script>
+const $ = id => document.getElementById(id);
+let source, images = {}, busy = false;
+function message(title, note) {
+  $('empty').hidden = false;
+  $('text').hidden = true;
+  $('title').textContent = title;
+  $('note').textContent = note;
+}
+function actions() {
+  $('copyText').disabled = $('saveText').disabled = !$('text').value.trim();
+}
+function error(msg) {
+  $('err').hidden = !msg;
+  $('err').textContent = msg;
+}
+function reset() {
+  if (source instanceof File) URL.revokeObjectURL(images.original);
+  images = {};
+  source = null;
+  $('file').value = $('text').value = $('score').textContent = '';
+  $('photo').removeAttribute('src');
+  $('saveImg').removeAttribute('href');
+  $('views').hidden = $('preview').hidden = $('stats').hidden = $('go').disabled = true;
+  $('drop').hidden = false;
+  message('Your text will appear here', 'Choose an image or try the sample to get started.');
+  actions();
+  error('');
+}
+function showImage() {
+  const current = $('view').value;
+  $('photo').src = $('saveImg').href = images[current];
+  $('saveImg').download = current === 'original' ? $('name').textContent : current + (current === 'processed' ? '.png' : '.jpg');
+}
+function selectImage(file) {
+  if (busy || !file) return;
+  if (file !== 'sample') {
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) return error('Choose a JPG, PNG or WebP file.');
+    if (file.size > 4000000) return error('The file is over 4 MB. Choose a smaller image.');
+  }
+  reset();
+  source = file;
+  images.original = file === 'sample' ? '/sample.png' : URL.createObjectURL(file);
+  $('name').textContent = file === 'sample' ? 'sample_input.png' : file.name;
+  $('preview').hidden = $('go').disabled = false;
+  $('drop').hidden = true;
+  $('view').value = 'original';
+  showImage();
+  message('Ready to scan', 'Check the layout, then select Extract text.');
+}
+function working(value) {
+  busy = value;
+  for (const id of ['go','clear','mode','sample','browse']) $(id).disabled = value;
+  $('spinner').hidden = !value;
+  $('paperIcon').style.display = value ? 'none' : '';
+}
+async function read() {
+  if (!source || busy) return;
+  working(true);
+  error('');
+  $('text').value = $('score').textContent = '';
+  $('stats').hidden = $('views').hidden = true;
+  $('photo').src = images.original;
+  actions();
+  message('Reading the image…', 'Looking for printed English text.');
+  try {
+    const demo = source === 'sample';
+    const response = await fetch((demo ? '/example' : '/recognize') + '?mode=' + $('mode').value,
+      demo ? {} : {method:'POST', body:source});
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data) throw new Error(data?.error || 'Could not read the image. Please try again.');
+    images.annotated = data.annotated;
+    images.processed = data.processed;
+    for (const option of $('view').options) option.disabled = !images[option.value];
+    $('view').value = images.annotated ? 'annotated' : 'original';
+    $('views').hidden = false;
+    showImage();
+    if (data.text.trim()) {
+      $('stats').hidden = $('text').hidden = false;
+      $('empty').hidden = true;
+      $('text').value = data.text;
+      $('score').textContent = data.confidence.toFixed(1) + '% confidence';
+      $('score').className = 'meta ' + (data.passed ? 'good' : 'low');
+      $('stats').textContent = data.words + (data.words === 1 ? ' word' : ' words') + ' · ' + (data.passed ? 'Pass' : 'Review suggested') + ' · 80% confidence threshold';
+      actions();
+    } else message('No text found', 'Try a clearer crop or choose Automatic layout.');
+    if (matchMedia('(max-width:760px)').matches) $('output').scrollIntoView({behavior:'smooth'});
+  } catch (e) {
+    message('Could not extract text', e.message);
+    error(e.message);
+  } finally {working(false)}
+}
+$('drop').onclick = () => $('file').click();
+$('file').onchange = e => selectImage(e.target.files[0]);
+$('clear').onclick = reset;
+$('sample').onclick = () => {selectImage('sample');read()};
+$('go').onclick = read;
+$('view').onchange = showImage;
+$('text').oninput = actions;
+$('zone').ondragover = e => {e.preventDefault();$('zone').classList.add('over')};
+$('zone').ondragleave = () => $('zone').classList.remove('over');
+$('zone').ondrop = e => {e.preventDefault();$('zone').classList.remove('over');selectImage(e.dataTransfer.files[0])};
+$('copyText').onclick = async () => {
+  try {await navigator.clipboard.writeText($('text').value);$('copyLabel').textContent='Copied!'}
+  catch { $('text').select(); $('copyLabel').textContent='Press Ctrl/Cmd+C' }
+  setTimeout(() => $('copyLabel').textContent='Copy text',2000);
+};
+$('saveText').onclick = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([$('text').value],{type:'text/plain;charset=utf-8'}));
+  link.download = 'extracted-text.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+};
+</script>
+</body>
+</html>
