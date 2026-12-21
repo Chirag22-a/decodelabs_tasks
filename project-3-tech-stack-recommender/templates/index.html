@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Tech Stack Recommender · DecodeLabs</title>
+<meta name="description" content="Explore technology roles and tools that match your skills and interests.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Cpath fill='%2375f0cc' d='M3 11l13-7 13 7-13 7z'/%3E%3Cpath fill='none' stroke='%239aaaff' stroke-width='2.5' d='M4 17l12 6 12-6M4 22l12 6 12-6'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0a101c;--panel:#111b2a;--line:#2a384d;--ink:#f2f6ff;--muted:#a6b3ca;--mint:#75f0cc;--lilac:#b0baff;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 0%,#18244180,transparent 50%),var(--bg);font:15px/1.55 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+button,input{font:inherit;color:inherit}button,a,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{background:transparent;border:none;padding:0}a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+button:hover,a:hover{color:var(--mint)}[hidden]{display:none!important}h1,h2,p{margin:0}
+nav,main,footer{width:min(1136px,91%);margin:auto}
+header{border-bottom:1px solid #263249;background:#0a101cba}
+nav,.brand,.line,.source,.pick,.choice,.entry,.actions,summary,.notice,footer{display:flex;align-items:center}
+nav,.line,.actions,footer{justify-content:space-between;gap:12px}
+nav{height:71px}.brand{font-size:20px;font-weight:700;letter-spacing:-.85px;gap:10px}
+.brand span{border-left:1px solid #38475f;margin-left:7px;padding-left:17px;font:12px var(--mono);letter-spacing:.03em;color:var(--muted)}
+.source{gap:7px;color:#cbd6ed;font-size:14px;font-weight:550}
+.hero{padding:48px 0 38px;position:relative}
+h1{font-size:clamp(38px,4.7vw,58px);font-weight:660;line-height:1.1;letter-spacing:-.055em}
+h1 span{color:var(--mint)}.hero p{font-size:17px;color:var(--muted);margin-top:15px;max-width:66%}
+.art{width:clamp(230px,26vw,310px);height:100%;top:2%;right:0;position:absolute;pointer-events:none}
+.layout{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:start;gap:clamp(22px,3vw,40px)}
+.panel,details,.notice{border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.panel{padding:26px}.line{flex-wrap:wrap}h2{font-size:21px;line-height:1.25;font-weight:630;letter-spacing:-.65px}
+.count,#compared{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hint,.status,.info{font-size:14px;color:var(--muted)}
+.hint{margin:8px 0 17px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.pick,.choice{gap:8px;font-size:13px;font-weight:550;border:1px solid var(--line);padding:6px 11px;border-radius:8px;text-align:left;max-width:100%;overflow-wrap:anywhere;line-height:1.5}
+.pick{background:#173536;color:#93f7da;border-color:#295952}.pick:hover{background:#224846;color:#d6fff3}
+.pick svg,.choice svg{flex:none;opacity:.85}
+.choice{background:#182335;color:#c5d1e8;border-color:#304056;font-weight:450;gap:6px}
+.choice:hover{border-color:#737fbd;background:#202e48;color:white}
+.choice svg{color:var(--lilac)}
+.entry{margin-top:16px;border:1px solid #384860;border-radius:10px;padding:5px;background:#0c1422;gap:5px}
+.entry:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px #75f0cc12}
+input{background:none;border:0;min-width:0;flex:1;padding:6px 8px;outline:none;font-size:14px}
+input::placeholder{color:#8d9cb6}
+.primary{background:var(--mint);color:#0b2923;font-weight:650;font-size:14px;padding:7px 16px;border-radius:7px}
+.primary:hover{background:#9df9dd;color:#0b2923}
+.status{margin-top:8px;font-size:13px}.status.bad{color:#ffb1ac}
+.subline{margin:23px 0 12px;padding-top:21px;border-top:1px solid var(--line);gap:8px}
+.subline strong{font-size:14px;font-weight:600}
+.link{font-size:13px;font-weight:550;color:var(--lilac)}
+.actions{margin-top:24px}.actions button{display:flex;align-items:center;gap:6px;font-size:14px}
+#clear{color:var(--muted)}#clear:hover{color:white}
+.results>.line{margin:4px 0 17px}
+.list{display:grid;gap:12px}
+details{overflow:hidden;background:#111a29;border-radius:15px}
+details:first-child{background:linear-gradient(125deg,#152939,#111c2c 65%);border-color:#345e65}
+summary{gap:14px;padding:21px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#ffffff04}
+summary:focus-visible{outline-offset:-4px;border-radius:14px}
+.rank{display:grid;place-items:center;width:38px;height:38px;flex:none;font:600 15px var(--mono);background:#242e49;color:var(--lilac);border:1px solid #354464;border-radius:10px}
+details:first-child .rank{background:#75f0cc1a;color:var(--mint);border-color:#325f60}
+.role{flex:1;font-weight:620;font-size:18px;line-height:1.25;letter-spacing:-.42px;overflow-wrap:anywhere}
+.score{text-align:right;line-height:1.2;font:600 17px/1.1 var(--mono);color:var(--lilac)}
+details:first-child .score{color:var(--mint)}
+.score small{display:block;font:12px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--muted);margin-top:3px}
+.arrow{flex:none;color:var(--muted)}details[open] .arrow{transform:rotate(180deg)}
+.details{margin:0 22px 21px;padding-top:16px;border-top:1px solid var(--line)}
+.details p{font-size:15px;color:#d1daeb}
+.details h3{font:600 11px/1.4 var(--mono);letter-spacing:.1em;color:#9baec8;text-transform:uppercase;margin:16px 0 7px}
+.details .skills{font-size:14px;color:#c0cce0}
+.tool{padding:4px 9px;font-size:13px;color:#d1d8ff;border-radius:6px;background:#252f4c}
+.details .terms{color:var(--mint);font-size:14px}
+.info{font-size:13px;margin-top:15px;max-width:610px}
+.notice{flex-direction:column;justify-content:center;gap:12px;min-height:190px;padding:30px;text-align:center;color:var(--muted)}
+.notice strong{font-size:17px;color:var(--ink)}
+footer{margin-top:38px;border-top:1px solid #243047;color:#96a6c0;padding:20px 0 30px;font-size:13px}
+footer span:last-child{font:12px var(--mono)}
+@media(max-width:940px){.layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}.art{width:215px}.panel{padding:19px}summary{padding:16px;gap:10px}.role{font-size:17px}.rank{width:32px;height:32px;font-size:13px}.details{margin:0 16px 18px}.hero p{font-size:16px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr;gap:26px}nav,main,footer{width:min(560px,92%)}.hero{padding:30px 0 26px}.hero p{max-width:none;font-size:15px;margin-top:12px}.art{width:33%;height:105px;top:17px;right:-2%}h1{max-width:67%;font-size:clamp(31px,7vw,42px)}nav{height:62px}.brand{font-size:17px;gap:7px}.brand span{padding-left:10px;font-size:11px;margin-left:3px}.source{font-size:13px;gap:3px}.panel{padding:19px}.subline{margin-top:18px;padding-top:17px}.actions{margin-top:18px}.results>.line{margin:0 0 14px}input{font-size:16px}.rank{width:30px;height:30px}.role{font-size:16px}.score{font-size:15px}footer{margin-top:26px;flex-wrap:wrap}}
+@media(max-width:385px){.art{width:26%;right:0}h1{max-width:75%;font-size:29px}.brand span{display:none}.panel{padding:15px}summary{gap:8px;padding:14px 12px}.score small{font-size:11px}.rank{width:23px;background:none!important;border:0}.line h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill="#75f0cc" d="m1 10 15-8 15 8-15 8z"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7" stroke="#a8b4ff" stroke-width="2.5" stroke-linejoin="round"/></svg>DecodeLabs<span>Project 03</span></div>
+<a class="source" href="https://github.com/Chirag22-a/decodelabs_tasks/tree/main/project-3-tech-stack-recommender" target="_blank" rel="noopener noreferrer">View source <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+</nav></header>
+<main>
+<div class="hero">
+<svg class="art" viewBox="0 0 300 165" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#a2aeff"/><stop offset="1" stop-color="#4543a6"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#b2ffe1"/><stop offset="1" stop-color="#41cfbd"/></linearGradient>
+<path id="plate" d="M89 50q-5-3 0-6l65-32q6-3 12 0l65 32q5 3 0 6l-65 32q-6 3-12 0Z"/>
+</defs>
+<g stroke="#3d506b" stroke-linejoin="round"><path d="m8 114 75-38 74 37 108-54h30M44 141h50l175-88M52 35l195 97h31M22 72h38l138 68" stroke-dasharray="3 4"/><path d="m22 42 88 44m100 15 50-25h21M160 40l48-24h44M82 114l-25 13H26"/></g>
+<g fill="#8f9ffe"><circle cx="22" cy="42" r="3"/><circle cx="26" cy="127" r="3"/><circle cx="281" cy="76" r="3"/></g>
+<g fill="#6de5c8"><circle cx="252" cy="16" r="3"/><circle cx="278" cy="132" r="3"/></g>
+<use href="#plate" y="63" fill="#302c71" stroke="#7667e5"/><use href="#plate" y="57" fill="url(#v)" stroke="#aaafff"/>
+<use href="#plate" y="36" fill="#273c68" stroke="#6368b3"/><use href="#plate" y="30" fill="#2f4775" stroke="#9cafff"/>
+<use href="#plate" y="7" fill="#147d7c" stroke="#3db9a5"/><use href="#plate" fill="url(#g)" stroke="#c9ffe7"/>
+<path d="m149 36-25 3 6 13m41 6 25-3-6-13m-27-10-6 30" stroke="#0d4c4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<h1>Tech stack recommender<span>.</span></h1>
+<p>Explore career paths and tools that match your skills and interests.</p>
+</div>
+<div class="layout">
+<section class="panel" aria-labelledby="skills-title">
+<div class="line"><h2 id="skills-title">Your skills</h2><span id="count" class="count"></span></div>
+<p class="hint">Choose 3 to 12 skills. Matches update automatically.</p>
+<div class="tags" id="chosen"></div>
+<form class="entry" id="entry"><input id="input" aria-label="Add skills separated by commas" placeholder="Add skills, separated by commas" maxlength="650" autocomplete="off"><button class="primary">Add</button></form>
+<p class="status bad" id="error" role="alert" hidden></p>
+<div class="line subline"><strong>Suggested skills</strong><button class="link" id="more" aria-controls="suggestions" aria-expanded="false">Show all</button></div>
+<div class="tags" id="suggestions"></div>
+<div class="actions"><button id="example" class="link"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/></svg>Load example</button><button id="clear">Clear all</button></div>
+</section>
+<section class="results" aria-labelledby="career-title">
+<div class="line"><h2 id="career-title">Career matches</h2><span id="compared" aria-live="polite"></span></div>
+<div id="matches" class="list"></div>
+<p class="info">Similarity measures how closely your terms match each role in the sample catalog. It doesn't predict hiring chances.</p>
+</section>
+</div>
+</main>
+<footer><span>DecodeLabs AI Internship</span><span>TF-IDF + cosine similarity</span></footer>
+<script>
+const catalog = {{ skills|tojson }};
+const $ = id => document.getElementById(id);
+const defaults = ['Python','Cloud Computing','Automation'];
+const common = ['Python','Cloud Computing','Automation','SQL','Machine Learning','JavaScript','Linux','Data Analysis','APIs','Networking','Java','Testing','Web Development','Security','Statistics'];
+const options = [...new Set([...common.filter(x=>catalog.includes(x)),...catalog])];
+const selected = new Map();
+let expanded=false, controller, timer;
+function el(tag,content,cls) {
+  const node=document.createElement(tag);
+  if(content!==null) node.textContent=content;
+  if(cls) node.className=cls;
+  return node;
+}
+function icon(path) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  for(const [key,value] of Object.entries({width:14,height:14,viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linecap':'round','aria-hidden':true}))svg.setAttribute(key,value);
+  const p=document.createElementNS(svg.namespaceURI,'path');
+  p.setAttribute('d',path);svg.append(p);return svg;
+}
+function chip(skill,active) {
+  const button=el('button',null,active?'pick':'choice');
+  button.setAttribute('aria-label',(active?'Remove ':'Add ')+skill);
+  if(active)button.append(el('span',skill),icon('M4 4l8 8M12 4l-8 8'));
+  else button.append(icon('M3 8h10M8 3v10'),el('span',skill));
+  button.onclick=()=>{
+    if(active){selected.delete(skill.toLowerCase());refresh()}
+    else add([skill]);
+  };
+  return button;
+}
+function suggestions() {
+  const available=options.filter(x=>!selected.has(x.toLowerCase()));
+  $('more').textContent=expanded?'Show fewer':'Show all';
+  $('more').setAttribute('aria-expanded',expanded);
+  $('more').hidden=available.length<=12;
+  $('suggestions').replaceChildren(...available.slice(0,expanded?available.length:12).map(s=>chip(s,false)));
+}
+function warn(text) {
+  $('error').textContent=text;
+  $('error').hidden=!text;
+}
+function add(items) {
+  const fresh=new Map();
+  for(const item of items) {
+    const value=item.trim(),key=value.toLowerCase();
+    if(!value || selected.has(key))continue;
+    if(value.length>50)return warn('Use up to 50 characters per skill.');
+    fresh.set(key,catalog.find(x=>x.toLowerCase()===key)||value);
+  }
+  if(!fresh.size)return warn('Enter a new skill to add.');
+  if(selected.size+fresh.size>12)return warn('Remove a skill first. You can select up to 12.');
+  fresh.forEach((value,key)=>selected.set(key,value));
+  refresh();return true;
+}
+function notice(title,description,retry=false) {
+  const box=el('div',null,'notice');
+  box.append(el('strong',title),el('p',description));
+  if(retry){const btn=el('button','Try again','primary');btn.onclick=refresh;box.append(btn)}
+  $('matches').replaceChildren(box);
+}
+function card(item,i) {
+  const box=el('details',null),head=el('summary',null),body=el('div',null,'details');
+  box.open=i===0;
+  const score=el('span',(item.score*100).toFixed(1)+'%','score');
+  score.append(el('small','similarity'));
+  const arrow=icon('M3 6l5 5 5-5');arrow.classList.add('arrow');
+  head.append(el('span','0'+(i+1),'rank'),el('span',item.role,'role'),score,arrow);
+  const tools=el('div',null,'tags');
+  item.tools.split(',').forEach(t=>tools.append(el('span',t.trim(),'tool')));
+  body.append(el('p',item.description),el('h3','Suggested tools'),tools,
+    el('h3','Role skills'),el('p',item.skills,'skills'),el('h3','Matching terms'),el('p',item.matched_terms.join(' · '),'terms'));
+  box.append(head,body);return box;
+}
+async function recommend() {
+  const active=new AbortController();controller=active;
+  try {
+    const params=new URLSearchParams({skills:[...selected.values()].join(',')});
+    const response=await fetch('/recommend?'+params,{signal:active.signal});
+    const data=await response.json();
+    if(active.signal.aborted)return;
+    if(!response.ok||data.error){$('compared').textContent='';notice('Could not rank roles',data.error||'Please try again.',true);return}
+    $('compared').textContent=data.count+' roles compared';
+    if(!data.results.length)notice('No matching roles','Try adding skills from the suggestions.');
+    else $('matches').replaceChildren(...data.results.map(card));
+  }catch(e){
+    if(active.signal.aborted)return;
+    $('compared').textContent='';notice('Unable to load matches','Check your connection and try again.',true);
+  }
+}
+function refresh() {
+  warn('');clearTimeout(timer);controller?.abort();
+  $('count').textContent=selected.size+' / 12 selected';
+  $('chosen').replaceChildren(...[...selected.values()].map(s=>chip(s,true)));
+  $('clear').disabled=selected.size===0 && !$('input').value;
+  suggestions();
+  const need=3-selected.size;
+  if(need>0){
+    $('compared').textContent='';notice('Select '+need+' more skill'+(need===1?'':'s'),'Pick from the suggestions or type your interests.');return;
+  }
+  $('compared').textContent='Comparing roles…';
+  notice('Finding matches…','Comparing your skills with the role catalog.');
+  timer=setTimeout(recommend,160);
+}
+function loadExample(){selected.clear();$('input').value='';expanded=false;add(defaults)}
+$('entry').onsubmit=e=>{e.preventDefault();if(add($('input').value.split(/[,;]/)))$('input').value='';$('input').focus()};
+$('input').oninput=()=>{$('clear').disabled=false;warn('')};
+$('more').onclick=()=>{expanded=!expanded;suggestions()};
+$('clear').onclick=()=>{selected.clear();$('input').value='';refresh();$('input').focus()};
+$('example').onclick=loadExample;
+loadExample();
+</script>
+</body>
+</html>

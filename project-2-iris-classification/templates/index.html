@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris classifier · DecodeLabs</title>
+<meta name="description" content="Explore how petal and sepal measurements help identify three species of iris.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183f33;--gray:#586b60;--violet:#643e91;--paper:#faf9f3;--rule:#d6dcd0}
+body{margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;background:var(--paper)}
+header,main,footer{margin:auto;width:min(1100px,90%)}
+header,footer,.brand,.top,.votes,.num,.types,.entry,.caption,.spec{display:flex;align-items:center}
+header,footer,.top,.num,.caption,.spec{justify-content:space-between}
+header{height:78px;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font-weight:700;font-size:21px;letter-spacing:-.8px}
+.brand small,.kicker,.caption,.over{font:600 11px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase}
+.brand small{padding-left:16px;margin-left:6px;border-left:1px solid #bfcabb;color:var(--gray)}
+a,button{font:600 14px/1.4 "Segoe UI",Arial,sans-serif;color:inherit}
+a{display:flex;gap:7px;align-items:center;text-decoration:none}
+a:hover{color:var(--violet)}main{display:grid;grid-template-columns:1fr .91fr;gap:clamp(26px,6vw,86px);align-items:center;padding:clamp(30px,5.5vh,76px) 0}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.04}
+h1{font-size:clamp(44px,5.8vw,76px);letter-spacing:-.054em;margin:11px 0 16px}em{color:var(--violet)}
+.kicker{color:var(--violet);display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:29px;height:1px;background:currentColor}
+.copy{font-size:17px;line-height:1.57;max-width:440px;color:var(--gray)}
+.types{flex-wrap:wrap;gap:7px;margin:26px 0 24px}
+button{cursor:pointer;border:1px solid var(--rule);background:transparent;padding:8px 13px;border-radius:30px;font-size:13px}
+.types span{margin-right:6px;color:var(--gray);font-size:14px}
+button:hover{border-color:var(--violet);color:var(--violet)}
+button[aria-pressed="true"]{background:#efe9f6;color:#5e3b82;border-color:#c8b4db}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #987ac6;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 19px;margin:16px 0 24px}
+.entry{padding:0 12px;background:#fffefa;border:1px solid #cbd3c6;border-radius:9px;gap:6px;margin-top:7px;color:var(--gray);font-size:14px}
+label{font-size:14px;font-weight:600}input{width:100%;min-width:0;color:var(--ink);font:500 20px/1.3 "Segoe UI",Arial,sans-serif;border:none;background:transparent;padding:12px 0;font-variant-numeric:tabular-nums}
+.entry:focus-within{border-color:var(--violet);box-shadow:0 0 0 2px #8053b521}
+.entry input:focus{outline:none}
+#submit{border:0;border-radius:10px;padding:15px 22px;background:var(--ink);color:#fff;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:550}
+#submit:hover{background:#265542}#submit:disabled{opacity:.75;cursor:wait}
+details{margin-top:16px;color:var(--gray);font-size:14px}summary{width:fit-content;cursor:pointer;color:var(--ink)}details p{padding:8px 0}
+#err{font-size:14px;color:#933913;margin:11px 0 0}
+.sheet{border-radius:22px;border:1px solid #d8dbcf;background:#fffef9;overflow:hidden;box-shadow:0 8px 24px #133c2906}
+.art{background:radial-gradient(ellipse at 54% 40%,#f6f7ed 5%,#e8eee0 95%);position:relative;border-bottom:1px solid var(--rule)}
+.caption{position:absolute;top:21px;left:23px;right:23px;color:#64765e;letter-spacing:1.4px;font-size:10px}
+.art>svg{display:block;width:100%;height:clamp(290px,38vh,385px);color:#715099}
+.report{padding:23px 27px 26px}.over{color:var(--violet);font-size:10.5px}
+h2{font-size:clamp(31px,3.2vw,43px);font-style:italic;margin-top:7px;letter-spacing:-.034em;min-height:1.08em}
+.spec{font-size:13px;color:var(--gray);margin:21px 0 9px;gap:12px}
+.votes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.num{font-size:13px;gap:3px;text-transform:capitalize}
+.rail{height:5px;background:#ebebe5;border-radius:6px;overflow:hidden;margin-top:8px}
+.rail i{display:block;height:100%;background:var(--violet);border-radius:6px;transition:width .25s;width:0}
+.result[data-dirty="true"] .votes{opacity:.6}#data{font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--rule);color:var(--gray);font-size:13px;gap:10px;padding:20px 0 28px;flex-wrap:wrap}
+@media(max-width:900px){main{gap:25px}.report{padding:21px 17px}.types{gap:5px}.types button{padding:7px 9px}.votes{gap:9px}.num{font-size:12px}.grid{gap:15px}.caption{top:15px;left:17px;right:17px}}
+@media(max-width:760px){main,header,footer{width:min(520px,91%)}main{grid-template-columns:1fr;padding:32px 0 26px}header{height:65px}.brand{font-size:18px;gap:6px}.brand small{font-size:10px;letter-spacing:1px;padding-left:10px}.copy{font-size:16px}.types{margin:21px 0 17px}.grid{margin-bottom:18px}.art>svg{height:270px}h1{font-size:clamp(43px,12vw,60px)}.sheet{scroll-margin-top:12px}.caption{font-size:9px}.types span{margin-right:2px}.types button{font-size:12px}.entry{padding:0 9px}footer{justify-content:center;text-align:center}header a{font-size:13px}}
+@media(max-width:380px){.types span{width:100%}.brand small{display:none}.num{font-size:11px}.votes{gap:6px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#193f33"/><g stroke="#f9f7e6" stroke-width="1.3" fill="none" stroke-linejoin="round"><path d="M17 27V16M17 22Q7 23 6 12Q15 12 17 22ZM17 22Q27 23 28 12Q19 12 17 22ZM17 17Q11 11 17 5Q23 11 17 17Z"/></g></svg>DecodeLabs<small>Project 02</small></div>
+ <a href="https://github.com/Chirag22-a/decodelabs_tasks/tree/main/project-2-iris-classification" target="_blank" rel="noopener noreferrer">View source <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+</header>
+<main>
+<div>
+ <div class="kicker">Botanical field guide</div>
+ <h1><em>Iris</em> classifier</h1>
+ <p class="copy">Enter four flower measurements to predict which of three iris species is the closest match.</p>
+ <div class="types" aria-label="Example flowers"><span>Try a sample</span><button aria-pressed="true">Setosa</button><button aria-pressed="false">Versicolor</button><button aria-pressed="false">Virginica</button></div>
+ <form id="measure">
+  <div class="grid">
+   <label>Sepal length<span class="entry"><input name="sl" value="5.1" type="number" required min="0.1" max="12" step="any" inputmode="decimal">cm</span></label>
+   <label>Sepal width<span class="entry"><input name="sw" value="3.5" type="number" required min="0.1" max="12" step="any" inputmode="decimal">cm</span></label>
+   <label>Petal length<span class="entry"><input name="pl" value="1.4" type="number" required min="0.1" max="12" step="any" inputmode="decimal">cm</span></label>
+   <label>Petal width<span class="entry"><input name="pw" value="0.2" type="number" required min="0.1" max="12" step="any" inputmode="decimal">cm</span></label>
+  </div>
+  <button id="submit"><span id="action">Identify species</span><svg width="21" height="17" viewBox="0 0 21 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5h16m-6-6 6 6-6 6"/></svg></button>
+  <p id="err" role="alert" hidden></p>
+ </form>
+ <details><summary>How do I measure an iris?</summary><p>Sepals are the outer parts that typically arch down. Petals are the inner parts that stand upright. Measure from base to tip for length and across the widest point for width. Use centimetres for all four values.</p></details>
+</div>
+<section class="sheet" aria-label="Classification result">
+ <div class="art">
+ <div class="caption"><span>Fig. 01</span><span>Iridaceae</span></div>
+ <svg viewBox="0 0 420 335" role="img" aria-label="Botanical illustration of a violet iris with yellow markings and sword-shaped leaves">
+ <defs>
+  <linearGradient id="leaf" x2=".9" y2=".4"><stop stop-color="#325a42"/><stop offset=".52" stop-color="#82a16d"/><stop offset="1" stop-color="#3a6546"/></linearGradient>
+  <linearGradient id="petal" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#e0cff3"/><stop offset=".26" stop-color="#b398d9"/><stop offset=".71" stop-color="#8363b2"/><stop offset="1" stop-color="#443074"/></linearGradient>
+  <linearGradient id="fall" x1=".5" y1="0" x2=".38" y2="1"><stop stop-color="#f8efd4"/><stop offset=".35" stop-color="#c5a8df"/><stop offset=".72" stop-color="#8766b5"/><stop offset="1" stop-color="#503673"/></linearGradient>
+  <linearGradient id="stem"><stop stop-color="#365542"/><stop offset=".52" stop-color="#98a763"/><stop offset="1" stop-color="#536e42"/></linearGradient>
+  <g id="wing">
+   <path d="M209 142C181 141 164 126 140 116Q109 107 97 122Q77 122 74 139C68 150 75 172 87 174C92 186 111 186 125 180C148 183 159 162 176 151Q198 144 209 142Z" fill="url(#fall)" stroke="#644987"/>
+   <path d="M202 141Q165 132 155 128T117 127M186 141Q135 130 93 151M185 141Q135 141 93 167M175 146Q144 150 119 175M148 138 124 131M139 147 108 164M161 136Q135 119 114 121" stroke="#593b83" opacity=".56" stroke-width="1.1" fill="none"/>
+   <path d="M201 141Q172 142 142 138Q156 133 193 136Z" fill="#f3c15d"/>
+  </g>
+ </defs>
+ <circle cx="209" cy="164" r="143" stroke="#ccd5be" fill="none" stroke-dasharray="1 4"/>
+ <path d="M217 351Q268 282 337 206Q294 246 258 271Q240 282 208 353Z" fill="url(#leaf)"/>
+ <path d="M223 345Q200 218 215 140" fill="none" stroke="url(#stem)" stroke-width="10"/>
+ <path d="M196 346C172 279 143 256 103 224Q172 264 213 336Z" fill="url(#leaf)"/>
+ <path d="M217 349Q245 236 292 201Q258 255 237 348Z" fill="url(#leaf)"/>
+ <path d="M213 192Q225 192 239 168Q223 201 214 223Q202 196 187 170Z" fill="url(#leaf)"/>
+ <path d="M200 340Q154 262 119 236M228 338Q254 252 281 216M245 301Q288 256 318 226" stroke="#d5d9a7" stroke-width="1" fill="none" opacity=".8"/>
+ <path d="M205 143C196 108 153 118 138 87Q124 67 138 58Q145 48 162 55Q187 59 200 103L213 146Z" fill="url(#petal)" stroke="#79609a"/>
+ <path d="M214 147C218 108 248 65 272 62Q285 58 292 69Q310 73 301 93C298 117 251 118 221 149Z" fill="url(#petal)" stroke="#75558f"/>
+ <path d="M210 147C215 118 175 79 186 51Q188 36 200 37Q215 23 230 38Q246 40 246 58C256 86 222 121 218 147Z" fill="url(#petal)" stroke="#715191"/>
+ <g fill="none" stroke="#694b96" stroke-width="1.1" opacity=".62">
+  <path d="M213 134Q213 105 201 69T201 41M216 127Q213 76 227 43M220 117Q239 72 235 45M208 135Q176 79 145 68M198 129Q148 97 144 78M218 143Q251 92 286 77M227 140Q251 113 295 92"/>
+ </g>
+ <path d="M211 149Q188 104 192 90Q199 78 211 89Q229 77 238 98Q238 121 219 149Z" fill="url(#petal)" stroke="#7455a0"/>
+ <use href="#wing"/><use href="#wing" transform="translate(424,-4) scale(-1,1)"/>
+ <path d="M210 134C196 161 162 169 166 194Q159 206 173 214Q181 231 205 225Q222 235 237 222Q255 220 254 203C266 175 231 157 216 134Z" fill="url(#fall)" stroke="#5c3f84"/>
+ <path d="M213 140Q198 164 184 181Q205 169 211 200Q217 172 239 181Z" fill="#f6eacc"/>
+ <path d="M212 142Q204 169 212 188Q220 169 215 142Z" fill="#e5aa38"/>
+ <path d="M206 151Q186 185 175 192M204 161Q184 186 183 209M207 171Q192 191 198 217M212 194 210 216M218 175Q229 190 225 215M221 166Q244 190 240 207M222 158Q240 180 249 186" fill="none" stroke="#593581" opacity=".65"/>
+ </svg>
+ </div>
+ <div class="report result" aria-live="polite">
+  <div class="over" id="label">Predicted species</div><h2 id="species">Identifying…</h2>
+  <div class="spec"><span>Nearest neighbor votes</span><span id="k"></span></div>
+  <div class="votes"></div>
+ </div>
+</section>
+</main>
+<footer><span>DecodeLabs AI Internship · K-nearest neighbors</span><span id="data"></span></footer>
+<script>
+const el=id=>document.getElementById(id), form=el('measure'), presets=document.querySelectorAll('.types button');
+const examples=[[5.1,3.5,1.4,.2],[6.4,3.2,4.5,1.5],[6.3,3.3,6.0,2.5]];
+const names=['setosa','versicolor','virginica'];
+let requestId=0;
+function loading(on){
+ el('submit').disabled=on;
+ el('action').textContent=on?'Identifying…':'Identify species';
+}
+function select(index){presets.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))}
+function votes(data){
+ const panel=document.querySelector('.votes');
+ panel.replaceChildren();
+ names.forEach(name=>{
+  const count=data.votes[name], row=document.createElement('div');
+  row.innerHTML='<div class="num"><span></span><b></b></div><div class="rail"><i></i></div>';
+  row.querySelector('span').textContent=name;
+  row.querySelector('b').textContent=count;
+  row.querySelector('i').style.width=(100*count/data.k)+'%';
+  panel.append(row);
+ });
+}
+async function predict(scroll){
+ const id=++requestId;
+ loading(true);
+ el('err').hidden=true;
+ el('label').textContent='Predicted species';
+ el('species').textContent='Identifying…';
+ document.querySelector('.votes').replaceChildren();
+ el('k').textContent='';
+ try{
+  const response=await fetch('/predict?'+new URLSearchParams(new FormData(form)));
+  const data=await response.json();
+  if(id!==requestId)return;
+  if(!response.ok||!names.includes(data.species))throw new Error(data.error||'No prediction available.');
+  el('species').textContent='Iris '+data.species;
+  el('k').textContent='K = '+data.k;
+  votes(data);
+  el('data').textContent=data.samples+' samples · '+(data.accuracy*100).toFixed(2)+'% test accuracy · '+data.f1.toFixed(3)+' macro F1';
+  if(scroll&&matchMedia('(max-width:760px)').matches)document.querySelector('.sheet').scrollIntoView({block:'nearest',behavior:'smooth'});
+ }catch(error){
+  if(id!==requestId)return;
+  el('species').textContent='Unavailable';
+  el('err').hidden=false;
+  el('err').textContent='Could not get a prediction. Check your measurements and try again.';
+ }finally{if(id===requestId)loading(false)}
+}
+presets.forEach((b,i)=>b.onclick=()=>{
+ select(i);
+ form.querySelectorAll('input').forEach((input,n)=>input.value=examples[i][n].toFixed(1));
+ predict(true);
+});
+form.oninput=()=>{
+ ++requestId;loading(false);select(-1);
+ el('err').hidden=true;el('species').textContent='Awaiting input';
+ el('k').textContent='';document.querySelector('.votes').replaceChildren();
+};
+form.onsubmit=event=>{event.preventDefault();predict(true)};
+predict(false);
+</script>
+</body>
+</html>

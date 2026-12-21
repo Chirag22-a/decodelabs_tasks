@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogicBot · DecodeLabs</title>
+<meta name="description" content="Chat with LogicBot and explore Python rules, AI and machine learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%235b44cf'/%3E%3Crect x='5' y='10' width='26' height='18' rx='8' fill='white'/%3E%3Cpath stroke='%235b44cf' stroke-width='3' stroke-linecap='round' d='M13 17v3m10-3v3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#201d38;--muted:#65627d;--purple:#6044d5;--line:#e8e5f3;--soft:#f4f1ff}
+body{margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;background:radial-gradient(ellipse at 45% 5%,#ede9fd,transparent 66%),#f8f7fc;min-height:100dvh}
+button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:14px;font-weight:550;border:0;background:transparent}
+button{padding:0}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #bbaaff;outline-offset:3px}
+svg.i{width:19px;height:19px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+nav,.brand,.row,.head,form,footer,.bubble{display:flex;align-items:center}
+nav,.head,footer{justify-content:space-between}nav{width:min(1120px,92%);height:76px;margin:auto}
+.brand{gap:11px;font-size:20px;font-weight:735;letter-spacing:-.85px}
+.brand small{border-left:1px solid #cfcbdf;margin-left:3px;padding-left:14px;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.1px}
+nav a{color:#484462}nav a:hover,#reset:hover{color:var(--purple)}
+main,footer{width:min(848px,93%);margin:0 auto}
+main{display:flex;flex-direction:column;border-radius:24px;background:white;border:1px solid #e4e0f1;box-shadow:0 18px 60px #4934970d,0 2px 6px #49349706;height:clamp(552px,calc(100dvh - 158px),810px);margin-top:clamp(8px,2vh,22px)}
+.head{padding:18px 25px;border-bottom:1px solid var(--line)}
+.row{gap:12px}.bot{border-radius:14px;background:var(--soft);width:44px;height:44px;display:grid;place-items:center;flex-shrink:0}
+h1,h2,p{margin:0}h1{font-size:18px;letter-spacing:-.5px;font-weight:680}
+.sub{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.sub:before{content:"";height:7px;width:7px;border-radius:50%;background:#24a87b}
+#reset{padding:8px 13px;border:1px solid var(--line);border-radius:10px;color:#4e4c67;background:#fff}
+#reset:hover{background:#faf9ff}
+#stage{display:flex;flex:1;min-height:0;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+#welcome{margin:auto;padding:18px 12px;text-align:center}
+.hero{width:clamp(142px,22vh,210px);height:auto;display:block;margin:auto}
+h2{font-size:clamp(29px,4.5vw,39px);line-height:1.17;font-weight:700;letter-spacing:-1.55px;margin-top:5px}
+h2 span{color:var(--purple)}#welcome p{font-size:16px;color:var(--muted);margin-top:10px}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:510px;margin:25px auto 0}
+.suggestions button{text-align:left;line-height:1.32;border-radius:13px;padding:12px 15px;border:1px solid var(--line);justify-content:start;color:#36344f;gap:11px}
+.suggestions button:hover{background:#f9f8ff;border-color:#b8acf3}
+.glyph{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:#6e49d2;background:#efe9ff;flex-shrink:0}
+.suggestions button:nth-child(2) .glyph{color:#2c68b5;background:#e6f1ff}
+.suggestions button:nth-child(3) .glyph{color:#a96008;background:#fff1d6}
+.suggestions button:nth-child(4) .glyph{color:#137765;background:#ddf7ee}
+#log{padding:25px clamp(16px,4vw,36px);display:grid;gap:22px}
+.bubble{gap:11px;align-items:flex-start;max-width:86%;justify-self:start}.bubble p{border-radius:4px 18px 18px;background:#f4f3fa;padding:13px 17px;overflow-wrap:anywhere;white-space:pre-wrap}
+.bubble.mine{justify-self:end}.mine p{color:#fff;background:var(--purple);border-radius:18px 4px 18px 18px}
+.bubble .bot{width:36px;height:36px;border-radius:11px}
+.bottom{padding:0 24px 22px}
+#quick{display:flex;gap:7px;overflow-x:auto;padding:9px 3px 13px}
+#quick button{white-space:nowrap;color:#5743b3;font-size:13px;background:var(--soft);padding:7px 12px;border-radius:22px}
+#quick button:hover{background:#e9e4ff}
+form{border:1.5px solid #d4cee8;border-radius:17px;padding:8px 9px 8px 19px;box-shadow:0 3px 9px #49349708;gap:8px}
+form:focus-within{border-color:#836ce0;box-shadow:0 0 0 3px #eeeaff}
+input{border:none;flex:1;min-width:0;background:transparent;font-size:16px;padding:6px 0;outline:none}input::placeholder{color:#79758f}
+#send{width:43px;height:43px;border-radius:12px;background:var(--purple);color:white}
+#send .i{width:21px;height:21px}#send:hover:enabled{background:#4729af}
+#restart{background:var(--purple);color:white;border-radius:10px;padding:12px 20px;margin:auto;display:flex}
+#error{color:#a23e43;font-size:14px;padding-bottom:9px}
+footer{color:var(--muted);font-size:13px;gap:10px;padding:15px 4px 24px}
+@media(max-width:620px){
+nav{height:61px}.brand{font-size:18px;gap:8px}.brand small{font-size:12px;padding-left:9px}
+main{margin-top:4px;border-radius:18px;height:calc(100dvh - 126px);min-height:460px}
+#welcome{padding:14px 12px;width:100%}#welcome p{font-size:14px;max-width:280px;margin:9px auto 0}
+.suggestions{gap:8px;margin-top:18px}.suggestions button{padding:11px 9px;gap:7px;font-size:13px}
+.glyph{height:26px;width:26px;border-radius:8px}.glyph .i{width:16px;height:16px}.hero{width:141px}
+.bottom{padding:0 13px 14px}form{padding:6px 7px 6px 13px;border-radius:14px}
+#reset{padding:8px 10px;font-size:13px}#send{width:39px;height:39px}.sub{font-size:12px}.head{padding:14px}
+footer{font-size:12px;justify-content:center;padding:13px 0}footer>span:last-child{display:none}.bubble{max-width:95%}
+}
+@media(max-height:720px){.hero{width:120px}.suggestions{margin-top:15px}.suggestions button{padding-block:8px}h2{font-size:29px}#welcome p{margin-top:6px}#welcome{padding-block:12px}}
+@media(max-width:380px){.brand small{display:none}.row{gap:8px}#reset .i{display:none}.suggestions button{padding:9px 6px}.hero{width:112px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+<symbol id="robot" viewBox="0 0 36 36"><path d="M18 11V6" stroke="#6746D6" stroke-width="2"/><circle cx="18" cy="5" r="2.5" fill="#7451e6"/><rect x="2" y="15" width="32" height="9" rx="4" fill="#ab97ff"/><rect x="5" y="9" width="26" height="20" rx="8" fill="#6044d5"/><path d="M13 17v3m10-3v3" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M16 23q2 2 4 0" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m10 4 2.6 6.4L19 13l-6.4 2.6L10 22l-2.6-6.4L1 13l6.4-2.6zM19 2v6m-3-3h6"/></symbol>
+<symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M9 9h.1m5.9 0h.1"/></symbol>
+<symbol id="learn" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-3v8"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+</svg>
+<nav><div class="brand">
+<svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#6044d5"/><path d="m11 11-5 6 5 6m12-12 5 6-5 6M19 9l-4 16" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+DecodeLabs <small>Project 01</small></div>
+<a href="https://github.com/Chirag22-a/decodelabs_tasks/tree/main/project-1-rule-based-chatbot" target="_blank" rel="noopener noreferrer">View source <svg class="i" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav>
+<main>
+<div class="head"><div class="row"><span class="bot"><svg width="34" height="34"><use href="#robot"/></svg></span><div><h1>LogicBot</h1><div class="sub">Rule-based chatbot</div></div></div>
+<button type="button" id="reset"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-6v6h6"/></svg>New chat</button></div>
+<div id="stage">
+<div id="welcome">
+<svg viewBox="0 0 220 144" class="hero" aria-hidden="true">
+<defs>
+<linearGradient id="shell" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#aa97ff"/><stop offset=".45" stop-color="#8663fc"/><stop offset="1" stop-color="#4e2ec6"/></linearGradient>
+<linearGradient id="window" x2="0" y2="1"><stop stop-color="#362472"/><stop offset="1" stop-color="#241953"/></linearGradient>
+</defs>
+<ellipse cx="110" cy="133" rx="46" ry="5" fill="#ece9fd"/>
+<g transform="rotate(-5 110 76)">
+<rect x="46" y="61" width="128" height="36" rx="14" fill="#b6a5ff"/>
+<path d="M110 45V23" stroke="#6d49df" stroke-width="5"/><circle cx="110" cy="20" r="8" fill="url(#shell)"/>
+<rect x="55" y="36" width="110" height="83" rx="34" fill="url(#shell)"/>
+<path d="M69 52Q76 41 100 41h18" stroke="#d1c7ff" stroke-linecap="round" stroke-width="3" fill="none"/>
+<rect x="65" y="49" width="90" height="55" rx="24" fill="url(#window)" stroke="#a691ff" stroke-width="2"/>
+<g fill="#97faef"><rect x="85" y="64" width="10" height="17" rx="5"/><rect x="125" y="64" width="10" height="17" rx="5"/></g>
+<path d="M103 84q7 8 14 0" fill="none" stroke="#f4efff" stroke-width="3.3" stroke-linecap="round"/>
+<path d="M79 85h8m46 0h8" stroke="#fa96c6" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<path d="M42 20q2 12 12 13-10 2-12 13-2-11-13-13 11-1 13-13" fill="#ffbd55"/>
+<path d="M185 88q2 10 10 11-8 2-10 11-2-9-10-11 8-1 10-11" fill="#8563ee"/>
+<path d="M165 31l6-11m3 20 12-6M38 95l-10 6" stroke="#af9dfe" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<h2>Hi, I’m <span>LogicBot.</span></h2>
+<p>Ask me about AI, how I work, or try one of these questions.</p>
+<div class="suggestions">
+<button><span class="glyph"><svg class="i"><use href="#spark"/></svg></span>What is AI?</button>
+<button><span class="glyph"><svg class="i"><use href="#learn"/></svg></span>What is machine learning?</button>
+<button><span class="glyph"><svg class="i"><use href="#smile"/></svg></span>Tell me a joke</button>
+<button><span class="glyph"><svg class="i"><use href="#code"/></svg></span>What are you built with?</button>
+</div></div>
+<div id="log" role="log" aria-label="Conversation" hidden></div>
+</div>
+<div class="bottom">
+<div id="quick" hidden><button>What is AI?</button><button>What is machine learning?</button><button>Tell me a joke</button><button>Who are you?</button><button>Bye</button></div>
+<p id="error" role="alert" hidden></p>
+<form id="chat"><input id="input" aria-label="Message LogicBot" placeholder="Message LogicBot…" maxlength="500" autocomplete="off" required><button id="send" aria-label="Send message" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form>
+<button id="restart" hidden>Start a new chat</button>
+</div>
+</main>
+<footer><span>LogicBot uses preset replies. Type “bye” to end the chat.</span><span>DecodeLabs AI Internship</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+let pending=null;
+function controls(){
+  $('send').disabled=!!pending||!$('input').value.trim();
+  $('input').readOnly=!!pending;
+  document.querySelectorAll('#quick button').forEach(button=>button.disabled=!!pending);
+}
+function bubble(message,mine=false){
+  const row=document.createElement('div'), p=document.createElement('p');
+  row.className=mine?'bubble mine':'bubble';
+  if(!mine)row.append(document.querySelector('.head .bot').cloneNode(true));
+  p.textContent=message;
+  row.append(p);$('log').append(row);
+  $('stage').scrollTop=$('stage').scrollHeight;
+  return row;
+}
+function reset(){
+  pending?.abort();pending=null;
+  $('quick').hidden=$('log').hidden=$('restart').hidden=$('error').hidden=true;
+  $('welcome').hidden=$('chat').hidden=false;
+  $('input').value='';$('log').replaceChildren();controls();$('input').focus();
+}
+async function send(message){
+  message=message.trim();
+  if(!message||pending||$('chat').hidden)return;
+  const task=new AbortController();pending=task;
+  $('welcome').hidden=$('error').hidden=true;
+  $('log').hidden=$('quick').hidden=false;
+  $('input').value='';controls();
+  const mine=bubble(message,true),waiting=bubble('Thinking…');
+  try{
+    const response=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message}),signal:task.signal});
+    const data=await response.json();
+    if(pending!==task)return;
+    if(!response.ok||!data.reply)throw new Error();
+    waiting.remove();bubble(data.reply);
+    if(data.ended){$('chat').hidden=$('quick').hidden=true;$('restart').hidden=false;$('restart').focus()}
+  }catch(e){
+    if(pending!==task)return;
+    mine.remove();waiting.remove();$('input').value=message;
+    $('error').textContent='Could not reach LogicBot. Please send your message again.';
+    $('error').hidden=false;
+  }finally{
+    if(pending===task){pending=null;controls();if(!$('chat').hidden)$('input').focus({preventScroll:true})}
+  }
+}
+$('reset').onclick=$('restart').onclick=reset;
+$('chat').onsubmit=e=>{e.preventDefault();send($('input').value)};
+$('input').oninput=controls;
+document.querySelectorAll('.suggestions button,#quick button').forEach(b=>b.onclick=()=>send(b.textContent));
+</script>
+</body>
+</html>
