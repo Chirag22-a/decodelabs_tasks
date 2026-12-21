@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Image to Text · DecodeLabs OCR</title>
+<title>TextSnap · Image to Text OCR</title>
+<meta property="og:title" content="TextSnap · Image to Text OCR">
+<meta property="og:site_name" content="TextSnap">
 <meta name="description" content="Extract printed English text from photos and scans. Review confidence scores and copy or download the result.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23294ff4'/%3E%3Cpath stroke='white' stroke-width='2' fill='none' d='M6 12V6h6m8 0h6v6M6 20v6h6m8 0h6v-6M11 12h10m-5 0v9'/%3E%3C/svg%3E">
 <style>
@@ -15,7 +17,7 @@ nav,main,footer{width:min(1096px,92%);margin:auto}
 nav,.bar,.brand,.row,footer,button,a,.logo{display:flex;align-items:center}
 nav,.bar,footer{justify-content:space-between}
 nav{height:72px}.brand{font-size:20px;font-weight:720;gap:10px;letter-spacing:-.8px}.logo{padding:7px;color:white;background:var(--blue);border-radius:10px}
-.brand span:last-child{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:1.2px;border-left:1px solid var(--line);padding-left:12px;margin-left:3px}
+.brand span:last-child{font-size:12px;white-space:nowrap;color:var(--sub);font-weight:600;letter-spacing:1.2px;border-left:1px solid var(--line);padding-left:12px;margin-left:3px}
 svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .logo svg.icon{width:23px;height:23px}
 a,button{font:inherit;font-weight:600;gap:8px;justify-content:center;cursor:pointer;color:var(--blue);border:0;background:transparent;padding:0;text-decoration:none}
@@ -70,8 +72,8 @@ footer{padding:20px 2px 28px;gap:12px;font-size:13px}footer .row{gap:6px}footer 
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
 </svg>
 <header><nav>
-<div class="brand"><span class="logo"><svg class="icon"><use href="#scan"/></svg></span>DecodeLabs<span>OCR</span></div>
-<a href="https://github.com/Chirag22-a/decodelabs_tasks/tree/vercel/project-4-ocr/project-4-image-text-recognition" target="_blank" rel="noopener noreferrer">View source <svg class="icon" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<div class="brand"><span class="logo"><svg class="icon"><use href="#scan"/></svg></span>TextSnap<span>Project 04</span></div>
+<a href="https://github.com/Chirag22-a/decodelabs_tasks/tree/main/project-4-image-text-recognition" target="_blank" rel="noopener noreferrer">View source <svg class="icon" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
 </nav></header>
 <main>
 <div class="intro"><h1>Image to text</h1><p>Turn printed English text in a photo or scan into editable text.</p></div>
@@ -105,7 +107,7 @@ footer{padding:20px 2px 28px;gap:12px;font-size:13px}footer .row{gap:6px}footer 
 </section>
 </div>
 </main>
-<footer><span class="row"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>Images are processed on the server and discarded after extraction.</span><span>DecodeLabs AI Internship · Project 04</span></footer>
+<footer><span class="row"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>Images are processed on the server and discarded after extraction.</span><span>OpenCV · Tesseract</span></footer>
 <script>
 const $ = id => document.getElementById(id);
 let source, images = {}, busy = false;

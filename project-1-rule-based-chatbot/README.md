@@ -1,14 +1,13 @@
-# DecodeLabs AI Internship - Project 1
+# LogicBot · Rule-Based Chatbot
 
-## Rule-Based AI Chatbot
+**[Open LogicBot live ↗](https://project-1-rule-based-chatbot.vercel.app/)** · [All four projects](../README.md)
 
-A small command-line chatbot built with Python. It uses explicit rules and a
-dictionary of responses; it does not call an online AI service.
+LogicBot runs in the browser or the terminal. It matches each message to a preset reply using Python rules and a dictionary.
 
 ## Requirements
 
 - Python 3.10 or newer
-- No third-party packages
+- The terminal chatbot uses only the standard library. The web app uses Flask.
 
 ## Run it
 
@@ -55,5 +54,4 @@ continue listening.
 - [x] Continuous input loop and clean exit
 - [x] Input normalization and more than five response intents
 - [x] Dictionary lookup and fallback response
-- [x] Created the public GitHub repository `DecodeLabs-Internship` and pushed
-      the Project 1 files.
+- [x] Published the [project source](https://github.com/Chirag22-a/decodelabs_tasks/tree/main/project-1-rule-based-chatbot) and the live chatbot.

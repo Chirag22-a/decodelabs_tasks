@@ -1,6 +1,6 @@
-# DecodeLabs AI Internship - Project 2
+# IrisLens · Iris Flower Classifier
 
-## Iris Flower Classification with K-Nearest Neighbors
+**[Open IrisLens live ↗](https://project-2-iris-classification.vercel.app/)** · [All four projects](../README.md)
 
 This project trains a supervised classifier to predict the species of an Iris
 flower from its sepal and petal measurements. It uses scikit-learn's built-in
@@ -15,7 +15,7 @@ Iris dataset, so no separate dataset download is needed.
 ## Requirements
 
 - Python 3.11 or newer
-- The package listed in `requirements.txt`
+- The packages listed in `requirements.txt`
 
 ## Run on Windows
 

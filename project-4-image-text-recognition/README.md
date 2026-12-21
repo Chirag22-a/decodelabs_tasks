@@ -1,8 +1,8 @@
-# DecodeLabs AI Internship - Project 4
+# TextSnap · Image to Text OCR
 
-## Image or Text Recognition: OCR
+**[Open TextSnap live ↗](https://project-4-image-text-recognition.vercel.app/)** · [All four projects](../README.md)
 
-This project chooses the OCR path from the assignment. It reads printed English
+TextSnap reads printed English
 text from an image with Tesseract and OpenCV. The pipeline converts the image to
 grayscale, reduces noise with Gaussian blur, applies adaptive thresholding,
 corrects small skew angles, then asks the pre-trained Tesseract OCR engine to

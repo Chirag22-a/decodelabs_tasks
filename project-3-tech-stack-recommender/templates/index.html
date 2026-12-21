@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Tech Stack Recommender · DecodeLabs</title>
+<title>StackMatch · Tech Stack Recommender</title>
+<meta property="og:title" content="StackMatch · Tech Stack Recommender">
+<meta property="og:site_name" content="StackMatch">
 <meta name="description" content="Explore technology roles and tools that match your skills and interests.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Cpath fill='%2375f0cc' d='M3 11l13-7 13 7-13 7z'/%3E%3Cpath fill='none' stroke='%239aaaff' stroke-width='2.5' d='M4 17l12 6 12-6M4 22l12 6 12-6'/%3E%3C/svg%3E">
 <style>
@@ -79,12 +81,12 @@ footer{margin-top:38px;border-top:1px solid #243047;color:#96a6c0;padding:20px 0
 footer span:last-child{font:12px var(--mono)}
 @media(max-width:940px){.layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}.art{width:215px}.panel{padding:19px}summary{padding:16px;gap:10px}.role{font-size:17px}.rank{width:32px;height:32px;font-size:13px}.details{margin:0 16px 18px}.hero p{font-size:16px}}
 @media(max-width:760px){.layout{grid-template-columns:1fr;gap:26px}nav,main,footer{width:min(560px,92%)}.hero{padding:30px 0 26px}.hero p{max-width:none;font-size:15px;margin-top:12px}.art{width:33%;height:105px;top:17px;right:-2%}h1{max-width:67%;font-size:clamp(31px,7vw,42px)}nav{height:62px}.brand{font-size:17px;gap:7px}.brand span{padding-left:10px;font-size:11px;margin-left:3px}.source{font-size:13px;gap:3px}.panel{padding:19px}.subline{margin-top:18px;padding-top:17px}.actions{margin-top:18px}.results>.line{margin:0 0 14px}input{font-size:16px}.rank{width:30px;height:30px}.role{font-size:16px}.score{font-size:15px}footer{margin-top:26px;flex-wrap:wrap}}
-@media(max-width:385px){.art{width:26%;right:0}h1{max-width:75%;font-size:29px}.brand span{display:none}.panel{padding:15px}summary{gap:8px;padding:14px 12px}.score small{font-size:11px}.rank{width:23px;background:none!important;border:0}.line h2{font-size:19px}}
+@media(max-width:410px){.art{width:26%;right:0}h1{max-width:75%;font-size:29px}.brand span{display:none}.panel{padding:15px}summary{gap:8px;padding:14px 12px}.score small{font-size:11px}.rank{width:23px;background:none!important;border:0}.line h2{font-size:19px}}
 </style>
 </head>
 <body>
 <header><nav>
-<div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill="#75f0cc" d="m1 10 15-8 15 8-15 8z"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7" stroke="#a8b4ff" stroke-width="2.5" stroke-linejoin="round"/></svg>DecodeLabs<span>Project 03</span></div>
+<div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill="#75f0cc" d="m1 10 15-8 15 8-15 8z"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7" stroke="#a8b4ff" stroke-width="2.5" stroke-linejoin="round"/></svg>StackMatch<span>Project 03</span></div>
 <a class="source" href="https://github.com/Chirag22-a/decodelabs_tasks/tree/main/project-3-tech-stack-recommender" target="_blank" rel="noopener noreferrer">View source <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
 </nav></header>
 <main>
@@ -124,7 +126,7 @@ footer span:last-child{font:12px var(--mono)}
 </section>
 </div>
 </main>
-<footer><span>DecodeLabs AI Internship</span><span>TF-IDF + cosine similarity</span></footer>
+<footer><span>Technology career explorer</span><span>TF-IDF + cosine similarity</span></footer>
 <script>
 const catalog = {{ skills|tojson }};
 const $ = id => document.getElementById(id);

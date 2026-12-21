@@ -1,10 +1,8 @@
-# DecodeLabs AI Internship - Project 3
+# StackMatch · Tech Stack Recommender
 
-## Tech Stack Recommender
+**[Open StackMatch live ↗](https://project-3-tech-stack-recommender.vercel.app/)** · [All four projects](../README.md)
 
-This command-line recommendation system takes at least three skills or career
-interests and ranks the three closest career paths in a small technology-role
-catalog. For each result it also shows example tools and the terms that matched.
+StackMatch takes at least three skills or interests and ranks up to three relevant roles from a sample catalog. Each result includes suggested tools and the terms that matched.
 
 The project turns each role's skills, tools, and description into TF-IDF vectors,
 then compares the user's interests to each role with cosine similarity. Results
@@ -15,12 +13,12 @@ for this assignment, not a live job listing or a guarantee of job suitability.
 
 - `recommender.py` - reads interests, scores roles, and prints the top results.
 - `raw_skills.csv` - sample role, skill, tool, and description catalog.
-- `requirements.txt` - Python package needed for TF-IDF and cosine similarity.
+- `requirements.txt` - Flask and scikit-learn dependencies.
 
 ## Requirements
 
 - Python 3.11 or newer
-- The package listed in `requirements.txt`
+- The packages listed in `requirements.txt`
 
 ## Run on Windows
 
